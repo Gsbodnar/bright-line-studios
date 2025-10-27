@@ -1,67 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Bright Line Studios — The Art of Understanding Care</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bright Line Studios creates inspiring, science-based comics like Proton-Man and The Pro-Team — stories that illuminate care, courage, and healing.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div class="wrap nav">
-    <div class="brand">
-      <div class="logo"></div>
-      <h1>Bright Line Studios</h1>
+  <head>
+    <!-- 🔹 META & VIEWPORT -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bright Line Studios</title>
+
+    <!-- 🔹 TAILWIND CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+
+    <!-- 🔹 AOS (Animate On Scroll Library) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- 🔹 CUSTOM STYLES -->
+    <style>
+      body {
+        font-family: 'Helvetica Neue', sans-serif;
+        transition: background-color 0.6s ease;
+      }
+
+      /* 🌈 Rainbow shimmer effect */
+      .rainbow-hover {
+        background-image: linear-gradient(to right, #f472b6, #facc15, #4ade80, #60a5fa, #a78bfa, #f472b6);
+        background-size: 200% auto;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: rainbowShimmer 3s linear infinite;
+      }
+
+      @keyframes rainbowShimmer {
+        0% { background-position: 0% center; }
+        100% { background-position: 200% center; }
+      }
+
+      /* ✨ Bright line shimmer for care → business */
+      .brightline-animate {
+        position: relative;
+        color: #1f2937; /* Tailwind gray-800 */
+        overflow: hidden;
+      }
+
+      .brightline-animate::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.6), rgba(255,255,255,0));
+        animation: brightlineShine 2.5s ease-in-out;
+      }
+
+      @keyframes brightlineShine {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+
+      .fade-swap {
+        transition: opacity 0.8s ease;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-gray-800">
+    <!-- 🔷 HERO SECTION -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6">
+
+      <!-- 🧠 HEADLINE -->
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-2">
+        The art of understanding
+      </h1>
+      <div id="heroKeywordWrapper" class="relative text-4xl md:text-6xl font-bold h-16">
+        <span id="heroKeyword" class="fade-swap">care</span>
+      </div>
+
+      <!-- ✏️ TAGLINE -->
+      <p id="tagline"
+         class="text-center text-lg md:text-xl max-w-xl text-gray-600 mb-8 cursor-pointer">
+         <span id="taglineText">Educational storytelling that connects patients, professionals, and brands through beautifully crafted comics and educational videos.</span>
+      </p>
+
+      <!-- 🎯 CTA BUTTONS -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#graphic" class="bg-black text-white px-6 py-3 rounded-full hover:bg-pink-500 visited:bg-yellow-500 transition-all">Graphic Medicine</a>
+        <a href="#education" class="bg-black text-white px-6 py-3 rounded-full hover:bg-blue-500 visited:bg-yellow-500 transition-all">Healthcare Education</a>
+        <a href="#branding" class="bg-black text-white px-6 py-3 rounded-full hover:bg-green-500 visited:bg-yellow-500 transition-all">Branding & Marketing</a>
+      </div>
+    </section>
+
+    <!-- 🔻 WAVE -->
+    <div class="w-full overflow-hidden">
+      <svg viewBox="0 0 1440 320" class="w-full -mt-4">
+        <path fill="#f3f4f6" fill-opacity="1" d="M0,224L1440,96L1440,320L0,320Z"></path>
+      </svg>
     </div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="protonman.html">Proton-Man</a>
-      <a href="proteam.html">Pro-Team</a>
-    </nav>
-  </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h2 class="tagline">The Art of Understanding Care</h2>
-      <p>Bright Line Studios combines the storytelling power of comics with real-world health insights to help patients, families, and caregivers better understand treatment, hope, and healing.</p>
-      <p><a class="btn" href="protonman.html">Meet Proton-Man</a> <a class="btn outline" href="proteam.html">Join the Pro-Team</a></p>
-    </div>
-  </section>
+    <!-- 📚 SECTION: GRAPHIC MEDICINE -->
+    <section id="graphic" class="py-20 px-8 bg-gray-50">
+      <h2 class="text-3xl font-bold mb-4 text-center">Graphic Medicine</h2>
+      <p class="max-w-3xl mx-auto text-center">[Add your content here]</p>
+    </section>
 
-  <section class="feature wrap">
-    <h3>Where art meets empathy</h3>
-    <p>Founded by award-winning comic writer <strong>Steve Englehart</strong> and artist <strong>Mike Jaszewski</strong>, Bright Line Studios creates engaging, science-inspired stories that help kids and young adults connect with their care journeys.</p>
-  </section>
+    <!-- 🏥 SECTION: HEALTHCARE EDUCATION -->
+    <section id="education" class="py-20 px-8">
+      <h2 class="text-3xl font-bold mb-4 text-center">Healthcare Education</h2>
+      <p class="max-w-3xl mx-auto text-center">[Add your content here]</p>
+    </section>
 
-  <section class="grid wrap">
-    <article>
-      <img src="img/cbt-comic.jpg" alt="CBT Comic cover">
-      <h4>CBT Comic</h4>
-      <p>A story that transforms Cognitive Behavioral Therapy into real, relatable action. Readers learn emotional resilience through heroic storytelling.</p>
-    </article>
-    <article>
-      <img src="img/protonman.jpg" alt="Proton-Man illustration">
-      <h4>Proton-Man</h4>
-      <p>The hero who brings light to pediatric cancer treatment — showing that courage and science can coexist in every panel.</p>
-    </article>
-    <article>
-      <img src="img/proteam.jpg" alt="The Pro-Team">
-      <h4>The Pro-Team</h4>
-      <p>A group of young heroes learning the science of care — teamwork, empathy, and strength through understanding.</p>
-    </article>
-  </section>
-</main>
+    <!-- 📣 SECTION: BRANDING & MARKETING -->
+    <section id="branding" class="py-20 px-8 bg-gray-50">
+      <h2 class="text-3xl font-bold mb-4 text-center">Branding & Marketing</h2>
+      <p class="max-w-3xl mx-auto text-center">[Add your content here]</p>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <p>© <span id="y"></span> Bright Line Studios · The Art of Understanding Care</p>
-  </div>
-</footer>
+    <!-- 🔚 FOOTER -->
+    <footer class="bg-gray-900 text-white text-center py-8 mt-12">
+      <p>&copy; 2025 Bright Line Studios. All rights reserved.</p>
+    </footer>
 
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-</body>
+    <!-- 🔌 SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ once: true });
+
+      // 🌈 Tagline shimmer stays until clicked
+      const tagline = document.getElementById('tagline');
+      const taglineText = document.getElementById('taglineText');
+      let shimmering = false;
+
+      tagline.addEventListener('mouseenter', () => {
+        if (!shimmering) tagline.classList.add('rainbow-hover');
+      });
+
+      tagline.addEventListener('mouseleave', () => {
+        if (!shimmering) tagline.classList.remove('rainbow-hover');
+      });
+
+      tagline.addEventListener('click', () => {
+        shimmering = !shimmering;
+        tagline.classList.toggle('rainbow-hover');
+      });
+
+      // ✨ care ↔ business fade & update tagline
+      const keyword = document.getElementById('heroKeyword');
+      const wrapper = document.getElementById('heroKeywordWrapper');
+      let showingCare = true;
+
+      wrapper.addEventListener('mouseenter', () => {
+        keyword.classList.add('brightline-animate');
+        keyword.style.opacity = 0;
+        setTimeout(() => {
+          keyword.textContent = 'business';
+          taglineText.textContent = 'Helping brands and organizations bring clarity and creativity to their business storytelling.';
+          keyword.style.opacity = 1;
+        }, 800);
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        keyword.classList.add('brightline-animate');
+        keyword.style.opacity = 0;
+        setTimeout(() => {
+          keyword.textContent = 'care';
+          taglineText.textContent = 'Educational storytelling that connects patients, professionals, and brands through beautifully crafted comics.';
+          keyword.style.opacity = 1;
+        }, 800);
+      });
+    </script>
+  </body>
 </html>
